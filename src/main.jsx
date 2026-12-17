@@ -1,3 +1,5 @@
+window.__tfjs_disable_webgpu = true
+
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 

@@ -1,16 +1,37 @@
-# React + Vite
+# ShadowStrike
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ShadowStrike adalah prototype game shadowboxing single-player berbasis browser. Aplikasi menggunakan webcam, BlazePose melalui TensorFlow.js, motion detector berbasis landmark, Zustand, dan HTML canvas. Seluruh aplikasi berjalan client-side.
 
-Currently, two official plugins are available:
+## Status Saat Ini
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Logic jab, cross, slip, combat, enemy AI, round lifecycle, canvas enemy renderer, dan calibration harness telah diimplementasikan. Runtime entry point juga diuji dengan mocked media/pose melalui jsdom. Pipeline kamera/pose fisik tetap belum terverifikasi; jangan menganggap gameplay webcam sudah siap produksi.
 
-## React Compiler
+Model BlazePose TFJS dimuat dari TFHub saat pertama kali dipakai. Aplikasi tidak mengunggah webcam video atau image; calibration export disimpan lokal dan berisi agregat hasil/konfigurasi, bukan frame kamera.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+npm run lint
+npm test
+npm run test:motion
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`npm run test:e2e` dan `npm run test:coverage` belum tersedia.
+
+## Known Limitations
+
+- Physical webcam, pose inference, browser compatibility, dan mobile support belum diverifikasi end-to-end.
+- Round timer, result screen, enemy visual rendering, dan audio feedback belum lengkap.
+- Test suite memasang `WebcamFeed` dengan mocked media/pose, tetapi belum memiliki bukti browser native atau webcam fisik.
+- Production build saat ini menghasilkan satu bundle JavaScript besar karena TensorFlow.js/pose dependencies.
+
+## Technical Documentation
+
+- [Project audit](docs/SHADOWSTRIKE_PROJECT_AUDIT.md)
+- [Architecture](docs/SHADOWSTRIKE_ARCHITECTURE.md)
+- [Testing strategy](docs/SHADOWSTRIKE_TESTING_STRATEGY.md)
+- [Technical debt and roadmap](docs/SHADOWSTRIKE_TECHNICAL_DEBT_AND_ROADMAP.md)
+- [Human validation bundle](USER_VALIDATION_REQUIRED.md)

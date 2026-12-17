@@ -1,35 +1,48 @@
-export function drawPose(canvasCtx, results) {
+export function drawPose(
+  canvasCtx,
+  poses
+) {
+
+  const canvas =
+    canvasCtx.canvas
 
   canvasCtx.clearRect(
     0,
     0,
-    canvasCtx.canvas.width,
-    canvasCtx.canvas.height
+    canvas.width,
+    canvas.height
   )
 
-  if (!results.poseLandmarks) {
+  if (!poses?.length) {
     return
   }
 
-  for (const landmark of results.poseLandmarks) {
+  const keypoints =
+    poses[0].keypoints
 
-    const x =
-      landmark.x * canvasCtx.canvas.width
+  for (const point of keypoints) {
 
-    const y =
-      landmark.y * canvasCtx.canvas.height
+    if (
+      !Number.isFinite(point.score) ||
+      point.score < 0.3 ||
+      !Number.isFinite(point.x) ||
+      !Number.isFinite(point.y)
+    ) {
+      continue
+    }
 
     canvasCtx.beginPath()
 
     canvasCtx.arc(
-      x,
-      y,
-      5,
+      point.x,
+      point.y,
+      10,
       0,
       Math.PI * 2
     )
 
     canvasCtx.fillStyle = 'red'
+
     canvasCtx.fill()
   }
 }
